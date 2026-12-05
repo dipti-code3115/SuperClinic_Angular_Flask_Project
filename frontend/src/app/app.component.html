@@ -1,0 +1,140 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">✚</div>
+      <div>
+        <div class="brand-name">SUPER CLINIC</div>
+        <div class="brand-subtitle">CARE THAT CONNECTS</div>
+      </div>
+    </div>
+
+    <div class="side-label">YOUR ASSISTANT</div>
+    <button class="nav-item active" type="button">
+      <span class="nav-icon">◉</span> Doctor Assistant
+    </button>
+    <button class="nav-item" type="button" (click)="resetChat()">
+      <span class="nav-icon">＋</span> New conversation
+    </button>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-icon">♡</div>
+      <div class="sidebar-card-title">Here for your health</div>
+      <p>Find the right specialist and arrange your clinic visit with ease.</p>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="online-dot"></span>
+      Assistant services
+      <span class="status-text">Online</span>
+    </div>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PATIENT SERVICES</div>
+        <h1>Doctor Assistant</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="secure-pill"><span>●</span> Secure session</div>
+        <div class="avatar">SC</div>
+      </div>
+    </header>
+
+    <section class="content-grid">
+      <section class="chat-card">
+        <div class="chat-heading">
+          <div class="assistant-profile">
+            <div class="assistant-avatar">✚</div>
+            <div>
+              <div class="assistant-name">Super Clinic Assistant</div>
+              <div class="assistant-status"><span class="online-dot"></span> Available to help</div>
+            </div>
+          </div>
+          <button class="icon-button" type="button" title="New chat" (click)="resetChat()">↻</button>
+        </div>
+
+        <div class="messages" #messageList>
+          <div class="date-divider"><span>YOUR CONVERSATION</span></div>
+          <div *ngFor="let msg of messages; trackBy: trackMessage"
+               class="message-row" [class.user-row]="msg.role === 'user'">
+            <div *ngIf="msg.role === 'assistant'" class="mini-avatar">✚</div>
+            <div class="message-content">
+              <div class="message-bubble" [class.user-bubble]="msg.role === 'user'">
+                {{ msg.text }}
+              </div>
+              <div class="message-time" [class.align-right]="msg.role === 'user'">{{ msg.time }}</div>
+            </div>
+            <div *ngIf="msg.role === 'user'" class="user-avatar">You</div>
+          </div>
+
+          <div *ngIf="sending" class="message-row">
+            <div class="mini-avatar">✚</div>
+            <div class="message-bubble typing"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+
+        <div class="chat-bottom">
+          <div class="error-banner" *ngIf="error">{{ error }}</div>
+          <div class="suggestions">
+            <button type="button" (click)="useSuggestion('Which doctors are available at the clinic?')">View doctors</button>
+            <button type="button" (click)="useSuggestion('I want to check appointment availability.')">Check availability</button>
+            <button type="button" (click)="useSuggestion('I want to book an appointment.')">Book appointment</button>
+          </div>
+          <form class="composer" (ngSubmit)="sendMessage()">
+            <input
+              name="message"
+              [(ngModel)]="messageText"
+              placeholder="Write your message here..."
+              autocomplete="off"
+              [disabled]="sending">
+            <button class="send-button" type="submit" [disabled]="sending || !messageText.trim()">
+              Send <span>➤</span>
+            </button>
+          </form>
+          <div class="disclaimer">Super Clinic Assistant provides appointment support, not medical diagnosis.</div>
+        </div>
+      </section>
+
+      <aside class="info-column">
+        <div class="welcome-card">
+          <div class="welcome-icon">✧</div>
+          <div class="welcome-kicker">WELCOME TO SUPER CLINIC</div>
+          <h2>Your health journey starts here.</h2>
+          <p>I'm here to make booking your next appointment simple and stress-free.</p>
+          <div class="welcome-decoration">✚</div>
+        </div>
+
+        <div class="doctors-card">
+          <div class="card-title-row">
+            <div>
+              <div class="eyebrow">OUR TEAM</div>
+              <h3>Available doctors</h3>
+            </div>
+            <span class="doctor-count">{{ doctors.length }}</span>
+          </div>
+          <div *ngIf="doctors.length === 0" class="empty-doctors">
+            Doctor list will appear when the database is connected.
+          </div>
+          <div *ngFor="let doctor of doctors" class="doctor-item">
+            <div class="doctor-avatar">Dr</div>
+            <div class="doctor-details">
+              <div class="doctor-name">{{ doctor.name }}</div>
+              <div class="doctor-specialty">{{ doctor.specialty }}</div>
+            </div>
+            <span class="doctor-chevron">›</span>
+          </div>
+          <div class="doctor-footnote">Ask the assistant to check a doctor's schedule.</div>
+        </div>
+
+        <div class="help-card">
+          <div class="help-icon">i</div>
+          <div>
+            <div class="help-title">Need urgent medical help?</div>
+            <p>This assistant is for appointments. For emergencies, contact local emergency services.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>

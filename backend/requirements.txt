@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+Flask-Cors>=4.0,<6
+openai>=1.60.0
+mysql-connector-python>=9.0,<10
+python-dotenv>=1.0,<2
